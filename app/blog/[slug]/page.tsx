@@ -24,6 +24,7 @@ interface PageProps {
 
 interface BlogPostData {
   title: string;
+  seoTitle?: string;
   description?: string;
   date: string;
   tags?: string[];
@@ -32,6 +33,7 @@ interface BlogPostData {
   author?: string;
   authorImage?: string;
   thumbnail?: string;
+  faqs?: Array<{ q: string; a: string }>;
   body: React.ComponentType;
 }
 
@@ -70,9 +72,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonicalUrl = `https://www.autobotia.com.br/blog/${slug}`;
   const ogImage = page.data.thumbnail || "/og-image.png";
+  const metaTitle = page.data.seoTitle || page.data.title;
 
   return {
-    title: page.data.title,
+    title: metaTitle,
     description:
       page.data.description ||
       "Artigo da Autobotia sobre SEO, criação de sites, IA (GEO) e Chatbot para WhatsApp.",
@@ -82,7 +85,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       type: "article",
       url: canonicalUrl,
-      title: page.data.title,
+      title: metaTitle,
       description: page.data.description,
       publishedTime: page.data.date,
       tags: page.data.tags,
@@ -97,7 +100,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: page.data.title,
+      title: metaTitle,
       description: page.data.description,
       images: [ogImage],
     },
@@ -126,42 +129,58 @@ export default async function BlogPost({ params }: PageProps) {
       ? getAuthor(page.data.author)
       : null;
 
+  const jsonLdGraph: Record<string, unknown>[] = [
+    {
+      "@type": "BlogPosting",
+      headline: page.data.title,
+      description: page.data.description,
+      datePublished: page.data.date,
+      dateModified: page.data.date,
+      inLanguage: "pt-BR",
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": canonicalUrl,
+      },
+      image: page.data.thumbnail
+        ? `https://www.autobotia.com.br${page.data.thumbnail}`
+        : "https://www.autobotia.com.br/og-image.png",
+      author: {
+        "@type": "Organization",
+        "@id": "https://www.autobotia.com.br/#organization",
+        name: authorObj?.name || "Autobotia",
+      },
+      publisher: {
+        "@id": "https://www.autobotia.com.br/#organization",
+      },
+      keywords: page.data.tags?.join(", "),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://www.autobotia.com.br" },
+        { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.autobotia.com.br/blog" },
+        { "@type": "ListItem", position: 3, name: page.data.title, item: canonicalUrl },
+      ],
+    },
+  ];
+
+  if (page.data.faqs && page.data.faqs.length > 0) {
+    jsonLdGraph.push({
+      "@type": "FAQPage",
+      mainEntity: page.data.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.a,
+        },
+      })),
+    });
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        headline: page.data.title,
-        description: page.data.description,
-        datePublished: page.data.date,
-        dateModified: page.data.date,
-        inLanguage: "pt-BR",
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": canonicalUrl,
-        },
-        image: page.data.thumbnail
-          ? `https://www.autobotia.com.br${page.data.thumbnail}`
-          : "https://www.autobotia.com.br/og-image.png",
-        author: {
-          "@type": "Organization",
-          "@id": "https://www.autobotia.com.br/#organization",
-          name: authorObj?.name || "Autobotia",
-        },
-        publisher: {
-          "@id": "https://www.autobotia.com.br/#organization",
-        },
-        keywords: page.data.tags?.join(", "),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Início", item: "https://www.autobotia.com.br" },
-          { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.autobotia.com.br/blog" },
-          { "@type": "ListItem", position: 3, name: page.data.title, item: canonicalUrl },
-        ],
-      },
-    ],
+    "@graph": jsonLdGraph,
   };
 
   return (
