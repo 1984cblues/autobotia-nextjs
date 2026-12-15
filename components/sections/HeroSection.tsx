@@ -42,12 +42,8 @@ export function HeroSection() {
             </span>
           </motion.div>
 
-          {/* Headline */}
-          <motion.h1
-            custom={0.15}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
+          {/* Headline — sem delay de opacidade para proteger o LCP */}
+          <h1
             className="mt-5 font-heading text-[clamp(2.8rem,6vw,5.5rem)] font-black leading-[0.92] tracking-tight"
           >
             <span className="text-neutral-900 dark:text-white">SEU CLIENTE</span>
@@ -55,22 +51,22 @@ export function HeroSection() {
             <span className="text-neutral-400 dark:text-neutral-600">PESQUISOU</span>
             <br />
             <span className="text-neutral-400 dark:text-neutral-600">E NÃO TE ACHOU.</span>
-          </motion.h1>
+          </h1>
 
           {/* Subtítulo */}
-          <motion.p
-            custom={0.3}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="mt-6 max-w-[420px] text-base leading-relaxed text-neutral-500 dark:text-neutral-400 md:text-lg"
+          <p
+            className="mt-6 max-w-[440px] text-base leading-relaxed text-neutral-500 dark:text-neutral-400 md:text-lg"
           >
-            Criamos o site da sua empresa e fazemos ele{" "}
+            Criamos o site da sua empresa, fazemos você{" "}
             <strong className="text-neutral-900 dark:text-white">
               aparecer no Google e no ChatGPT
             </strong>{" "}
-            — pra que os clientes achem você, e não o concorrente.
-          </motion.p>
+            e colocamos um{" "}
+            <strong className="text-neutral-900 dark:text-white">
+              Chatbot com IA no WhatsApp
+            </strong>{" "}
+            para atender seus clientes 24h.
+          </p>
 
           {/* Proof bar */}
           <motion.div

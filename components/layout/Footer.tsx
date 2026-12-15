@@ -7,11 +7,12 @@ const cols = [
   {
     title: 'Serviços',
     links: [
+      { label: 'Chatbot IA para WhatsApp', href: '/servicos/chatbot-whatsapp' },
       { label: 'Criação de Site', href: '/servicos/web-design' },
       { label: 'Google Maps (SEO Local)', href: '/servicos/seo-local' },
-      { label: 'Blog que Traz Clientes', href: '/servicos/seo' },
-      { label: 'Aparecer no ChatGPT', href: '/servicos/geo' },
-      { label: 'Respostas do Google', href: '/servicos/aeo' },
+      { label: 'Blog & Tráfego Orgânico', href: '/servicos/seo' },
+      { label: 'Aparecer no ChatGPT (GEO)', href: '/servicos/geo' },
+      { label: 'Respostas do Google (AEO)', href: '/servicos/aeo' },
     ],
   },
   {
@@ -33,11 +34,11 @@ export function Footer() {
           {/* Brand */}
           <div>
             <p style={{ fontWeight: 800, fontSize: '1.15rem', letterSpacing: '-0.04em', marginBottom: '1rem', color: 'hsl(var(--foreground))' }}>AUTOBOTIA</p>
-            <p style={{ fontSize: '0.85rem', color: 'hsl(var(--muted-foreground))', lineHeight: 1.7, maxWidth: 240 }}>
-              Criamos o site da sua empresa e fazemos você aparecer no Google e no ChatGPT.
+            <p style={{ fontSize: '0.85rem', color: 'hsl(var(--muted-foreground))', lineHeight: 1.7, maxWidth: 260 }}>
+              Criamos sites profissionais, posicionamos sua empresa no Google e no ChatGPT e automatizamos seu WhatsApp 24h com IA.
             </p>
             <a
-              href="https://wa.me/5511922908507"
+              href="https://wa.me/5511922908507?text=Oi%2C%20quero%20um%20or%C3%A7amento%20gr%C3%A1tis"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -53,7 +54,7 @@ export function Footer() {
                 transition: 'all 0.2s',
               }}
             >
-              WhatsApp →
+              Orçamento no WhatsApp →
             </a>
           </div>
 
@@ -66,9 +67,12 @@ export function Footer() {
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} style={{ fontSize: '0.875rem', color: 'hsl(var(--foreground) / 0.65)', transition: 'color 0.2s' }}
-                      onMouseEnter={e => (e.currentTarget.style.color = 'hsl(var(--foreground))')}
-                      onMouseLeave={e => (e.currentTarget.style.color = 'hsl(var(--foreground) / 0.65)')}>
+                    <Link
+                      href={l.href}
+                      style={{ fontSize: '0.875rem', color: 'hsl(var(--foreground) / 0.65)', transition: 'color 0.2s' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'hsl(var(--foreground))')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'hsl(var(--foreground) / 0.65)')}
+                    >
                       {l.label}
                     </Link>
                   </li>
@@ -81,7 +85,7 @@ export function Footer() {
         {/* City Links for Programmatic SEO Internal Equity */}
         <div style={{ borderTop: '1px solid hsl(var(--border) / 0.1)', paddingTop: '2rem', marginBottom: '2.5rem' }}>
           <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'hsl(var(--muted-foreground))', marginBottom: '1rem' }}>
-            Cidades com Otimização Local (SEO & GEO)
+            Atendimento em Todo o Brasil — Sites, SEO Local e Chatbot WhatsApp
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem' }}>
             {topCities.map((city) => (
@@ -89,10 +93,10 @@ export function Footer() {
                 key={city.slug}
                 href={`/c/${city.slug}`}
                 style={{ fontSize: '0.75rem', color: 'hsl(var(--muted-foreground))', transition: 'color 0.2s' }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'hsl(var(--foreground))')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'hsl(var(--muted-foreground))')}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'hsl(var(--foreground))')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = 'hsl(var(--muted-foreground))')}
               >
-                Criação de Sites em {city.cityName} ({city.stateAcronym})
+                {city.cityName} ({city.stateAcronym})
               </Link>
             ))}
           </div>

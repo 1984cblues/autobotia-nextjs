@@ -1,0 +1,621 @@
+.page {
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* ── Shared Section Utilities ───────────────────────── */
+.section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.sectionSurface {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+@media (min-width: 1024px) {
+  .section,
+  .sectionSurface {
+    padding: 5.5rem 0;
+  }
+}
+
+.sectionHeader {
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+.sectionHeaderCenter {
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--color-text);
+  margin-bottom: 0.9rem;
+}
+
+.sectionLead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* ── Hero ───────────────────────────────────────────── */
+.hero {
+  padding: 6.5rem 0 4rem;
+  border-bottom: 1px solid hsl(var(--border));
+  background: var(--color-bg);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 8rem 0 5.5rem;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 3.5rem;
+  }
+}
+
+.heroContent {
+  min-width: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid hsl(var(--border));
+  padding: 0.4rem 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.heroTitle {
+  font-size: clamp(2.15rem, 5.2vw, 3.85rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  color: var(--color-text);
+  margin-bottom: 1.25rem;
+}
+
+.heroTitleAccent {
+  color: var(--color-primary);
+}
+
+.heroSubtitle {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--color-text-muted);
+  max-width: 58ch;
+  margin-bottom: 2rem;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid hsl(var(--border));
+  border-left: 1px solid hsl(var(--border));
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 560px) {
+  .metricsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.metricItem {
+  padding: 1rem;
+  background: var(--color-surface);
+  border-right: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  min-width: 0;
+}
+
+.metricValue {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.metricLabel {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.ctaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+@media (min-width: 480px) {
+  .ctaGroup {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.9rem 1.65rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: 1px solid hsl(var(--border));
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.primaryBtn:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.primaryBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.9rem 1.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid hsl(var(--border));
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.secondaryBtn:hover {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.secondaryBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.heroDemo {
+  min-width: 0;
+}
+
+/* ── 6 Capabilities Grid ────────────────────────────── */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid hsl(var(--border));
+  border-left: 1px solid hsl(var(--border));
+}
+
+@media (min-width: 640px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featureCard {
+  padding: 2rem 1.5rem;
+  background: var(--color-bg);
+  border-right: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+.featureCard:hover {
+  background: var(--color-surface);
+}
+
+.featureIconWrap {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.featureTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.featureDesc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* ── Comparison Table (Mobile-first stacked -> Table) ─ */
+.compareTable {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid hsl(var(--border));
+  background: var(--color-bg);
+}
+
+.compareTable thead {
+  display: none;
+}
+
+.compareTable tbody,
+.compareTable tr,
+.compareTable th,
+.compareTable td {
+  display: block;
+  width: 100%;
+}
+
+.compareTable tr {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.compareTable tr:last-child {
+  border-bottom: none;
+}
+
+.compareCriteria {
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  text-align: left;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.compareCell {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.compareCell:last-child {
+  border-bottom: none;
+}
+
+.compareCell::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.compareManual {
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+}
+
+.compareAi {
+  color: var(--color-text);
+  font-weight: 600;
+  background: #eff6ff;
+}
+
+.compareCellInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.iconNegative {
+  color: #b91c1c;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.iconPositive {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+@media (min-width: 768px) {
+  .compareTable thead {
+    display: table-header-group;
+  }
+  .compareTable tbody {
+    display: table-row-group;
+  }
+  .compareTable tr {
+    display: table-row;
+  }
+  .compareTable th,
+  .compareTable td {
+    display: table-cell;
+    width: auto;
+  }
+  .compareHeadCell {
+    padding: 1.15rem 1.25rem;
+    text-align: left;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid hsl(var(--border));
+    border-right: 1px solid hsl(var(--border));
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .compareHeadCellHighlight {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-right: none;
+  }
+  .compareCriteria {
+    width: 24%;
+    border-bottom: none;
+    border-right: 1px solid hsl(var(--border));
+  }
+  .compareCell {
+    width: 38%;
+    padding: 1.15rem 1.25rem;
+    border-bottom: none;
+    border-right: 1px solid hsl(var(--border));
+    vertical-align: top;
+  }
+  .compareCell:last-child {
+    border-right: none;
+  }
+  .compareCell::before {
+    display: none;
+  }
+}
+
+/* ── 3 Steps ────────────────────────────────────────── */
+.stepsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .stepsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stepCard {
+  padding: 2rem 1.5rem;
+  background: var(--color-bg);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 4px 4px 0 hsl(var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stepNum {
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.stepTitle {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.stepDesc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+/* ── Niches Grid ────────────────────────────────────── */
+.nichesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .nichesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .nichesGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.nicheCard {
+  padding: 1.75rem 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid hsl(var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nicheHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-text);
+}
+
+.nicheTitle {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nicheDesc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.nicheHighlight {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ── FAQ ────────────────────────────────────────────── */
+.faqContainer {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* ── Final CTA ──────────────────────────────────────── */
+.finalCtaSection {
+  padding: 4.5rem 0;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+@media (min-width: 1024px) {
+  .finalCtaSection {
+    padding: 6rem 0;
+  }
+}
+
+.finalCtaBox {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.finalCtaLabel {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #e5e7eb;
+  margin-bottom: 1.5rem;
+}
+
+.finalCtaTitle {
+  font-size: clamp(1.9rem, 4.5vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  color: #ffffff;
+  margin-bottom: 1.15rem;
+}
+
+.finalCtaDesc {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #d1d5db;
+  max-width: 52ch;
+  margin: 0 auto 2rem;
+}
+
+.finalCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 1rem 2rem;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.finalCtaBtn:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.finalCtaBtn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.finalCtaNote {
+  margin-top: 1rem;
+  font-size: 0.84375rem;
+  color: #d1d5db;
+}

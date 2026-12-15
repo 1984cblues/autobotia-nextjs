@@ -86,7 +86,7 @@ export function SimuladorClient() {
       <header className={styles.header}>
         <h1 className={styles.title}>Descubra como trazer mais clientes</h1>
         <p className={styles.subtitle}>
-          Responda 3 perguntas rápidas e a gente mostra o que fazer pra sua empresa aparecer no Google.
+          Responda 3 perguntas rápidas e a gente monta seu diagnóstico gratuito para aparecer no Google, nas IAs ou automatizar seu WhatsApp.
         </p>
       </header>
 
@@ -174,6 +174,20 @@ export function SimuladorClient() {
                     <div className={styles.radioContent}>
                       <h4>Preciso de um site profissional (não tenho ou é antigo)</h4>
                       <p>Criação de Site</p>
+                    </div>
+                  </div>
+
+                  {/* Card 5 */}
+                  <div 
+                    className={`${styles.radioCard} ${formData.objetivo === 'chatbot_whatsapp' ? styles.selected : ''}`}
+                    onClick={() => handleSelect('objetivo', 'chatbot_whatsapp')}
+                  >
+                    <div className={styles.radioIcon}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div className={styles.radioContent}>
+                      <h4>Quero atender e vender 24h com Chatbot IA no WhatsApp</h4>
+                      <p>Chatbot WhatsApp com IA</p>
                     </div>
                   </div>
 

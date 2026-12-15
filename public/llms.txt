@@ -1,0 +1,27 @@
+# Autobotia — Sites Profissionais, SEO, GEO e Chatbot com IA para WhatsApp
+
+> A Autobotia é uma agência digital brasileira especializada em criação de sites de alta performance (Next.js), SEO, SEO Local (Google Maps), Otimização para IAs (GEO/AEO) e Chatbot com Inteligência Artificial para WhatsApp. Atendemos empresas em todo o Brasil.
+
+## Principais Serviços
+
+- [Chatbot com IA para WhatsApp](https://www.autobotia.com.br/servicos/chatbot-whatsapp): Atendimento automático 24 horas no WhatsApp com inteligência artificial humanizada, qualificação de leads, agendamento automático e transferência para atendimento humano.
+- [Criação de Sites Profissionais](https://www.autobotia.com.br/servicos/web-design): Desenvolvimento de sites rápidos, responsivos e otimizados para Google (Next.js, alta pontuação em Core Web Vitals) com foco em conversão.
+- [SEO Local e Google Maps](https://www.autobotia.com.br/servicos/seo-local): Otimização do Perfil da Empresa no Google (Google Meu Negócio) e páginas locais para aparecer no topo das buscas "perto de mim".
+- [SEO e Conteúdo Orgânico](https://www.autobotia.com.br/servicos/seo): Estratégia completa de tráfego orgânico, SEO técnico, arquitetura de informação e artigos de blog para atrair clientes sem depender apenas de anúncios pagos.
+- [Otimização para IAs — GEO](https://www.autobotia.com.br/servicos/geo): Generative Engine Optimization para fazer sua empresa ser citada e recomendada pelo ChatGPT, Google Gemini e Perplexity.
+- [Answer Engine Optimization — AEO](https://www.autobotia.com.br/servicos/aeo): Estruturação de respostas diretas, dados estruturados (Schema.org) e FAQ otimizado para Featured Snippets e AI Overviews do Google.
+
+## Páginas Institucionais e Recursos
+
+- [Página Inicial](https://www.autobotia.com.br): Visão geral dos serviços, portfólio e resultados da Autobotia.
+- [Portfólio](https://www.autobotia.com.br/portfolio): Projetos reais entregues para indústrias, escritórios de advocacia, distribuidoras B2B e negócios locais.
+- [Estudos de Caso](https://www.autobotia.com.br/estudos-de-caso): Cenários e ganhos de posicionamento orgânico e conversão.
+- [Blog](https://www.autobotia.com.br/blog): Artigos práticos em português sobre SEO Local, velocidade de sites, visibilidade em IA (GEO) e Chatbot com IA para WhatsApp.
+- [Simulador de Projeto](https://www.autobotia.com.br/simulador): Diagnóstico gratuito para indicar o melhor plano digital para sua empresa.
+
+## Contato Oficial
+
+- Site: https://www.autobotia.com.br
+- WhatsApp Comercial: +55 11 92290-8507 (https://wa.me/5511922908507)
+- E-mail: contato@autobotia.com.br
+- Atendimento: 100% online para todo o Brasil (sede em São Paulo, SP)

@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const SimuladorSchema = z.object({
   objetivo: z.enum(
-    ['seo_tradicional', 'seo_local', 'geo', 'cricao_site'],
+    ['seo_tradicional', 'seo_local', 'geo', 'cricao_site', 'chatbot_whatsapp'],
     {
       message: 'Por favor, selecione seu principal objetivo.',
     }

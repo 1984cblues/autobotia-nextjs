@@ -51,7 +51,7 @@ const cases = [
 
 export default function CaseStudiesClient() {
   return (
-    <main style={{ paddingTop: '8rem', minHeight: '100vh', background: 'hsl(var(--background))' }}>
+    <div style={{ paddingTop: '8rem', minHeight: '100vh', background: 'hsl(var(--background))' }}>
       <section style={{ padding: '4rem 0' }}>
         <div className="container">
           <Link href="/" style={{ fontSize: '0.8rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'hsl(var(--muted-foreground))', marginBottom: '3rem', transition: 'color 0.2s' }}
@@ -164,6 +164,6 @@ export default function CaseStudiesClient() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

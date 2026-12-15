@@ -5,15 +5,15 @@ export interface Author {
 }
 
 export const authors: Record<string, Author> = {
-  dillion: {
-    name: "Dillion Verma",
-    position: "Software Engineer",
-    avatar: "/authors/dillion.png",
+  felipe: {
+    name: "Felipe",
+    position: "Especialista em SEO, IA e Automação | Autobotia",
+    avatar: "/authors/autobotia.svg",
   },
-  arghya: {
-    name: "Arghya Das",
-    position: "Design System Engineer",
-    avatar: "/authors/arghya.png",
+  autobotia: {
+    name: "Equipe Autobotia",
+    position: "Estratégia Digital, SEO & GEO",
+    avatar: "/authors/autobotia.svg",
   },
 } as const;
 

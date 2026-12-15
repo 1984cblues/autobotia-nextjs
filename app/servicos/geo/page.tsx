@@ -2,31 +2,59 @@ import type { Metadata } from 'next'
 import { ServicePageLayout } from '@/components/layout/ServicePageLayout'
 
 export const metadata: Metadata = {
-  title: 'Sua Empresa Recomendada pelo ChatGPT e Gemini | Autobotia',
-  description: 'Cada vez mais gente pergunta pro ChatGPT em vez de pesquisar no Google. Fazemos sua empresa ser a resposta recomendada pelas principais IAs.',
+  title: 'Otimização para IAs (GEO) — Apareça no ChatGPT e Gemini',
+  description:
+    'Generative Engine Optimization (GEO) para fazer sua empresa ser citada e recomendada pelo ChatGPT, Google Gemini e Perplexity quando clientes buscam seu serviço.',
   alternates: { canonical: 'https://www.autobotia.com.br/servicos/geo' },
+  openGraph: {
+    title: 'Otimização para IAs (GEO) — ChatGPT e Gemini | Autobotia',
+    description:
+      'Faça sua marca ser a resposta recomendada pelas principais inteligências artificiais.',
+    url: 'https://www.autobotia.com.br/servicos/geo',
+    images: [{ url: '/assets/servicos/geo-hero.png', width: 1200, height: 630, alt: 'Otimização para IAs GEO Autobotia' }],
+  },
 }
 
 const features = [
-  { title: 'O ChatGPT Conhece Você?', desc: 'Verificamos se o ChatGPT, Gemini e Perplexity já mencionam sua empresa — e o que precisamos fazer pra você aparecer.' },
-  { title: 'Conteúdo que a IA Recomenda', desc: 'Criamos textos com informações claras e confiáveis — exatamente o tipo de conteúdo que as IAs gostam de citar.' },
-  { title: 'Organização das Informações', desc: 'Estruturamos os dados do seu site de um jeito que o ChatGPT e o Google entendem e confiam. Sem código difícil pra você.' },
-  { title: 'Sua Marca no Mapa Digital', desc: 'Construímos a presença da sua empresa como uma referência reconhecida na internet — que as IAs usam como fonte.' },
-  { title: 'Publicações Estratégicas', desc: 'Publicamos sobre sua empresa em sites e fontes que alimentam os modelos de IA com informações do seu segmento.' },
-  { title: 'Relatório Mensal de Citações', desc: 'Todo mês você vê quantas vezes sua empresa foi mencionada pelas IAs e em que contexto — em linguagem simples.' },
+  { title: 'Diagnóstico de Visibilidade em IAs', desc: 'Testamos como ChatGPT, Google Gemini e Perplexity respondem hoje sobre o seu segmento e se já citam sua empresa ou apenas seus concorrentes.' },
+  { title: 'Conteúdo Citável por LLMs', desc: 'Estruturamos páginas claras, factuais e diretas com respostas completas — exatamente o formato que motores generativos escolhem como fonte.' },
+  { title: 'Schema.org e Arquivo llms.txt', desc: 'Implementamos dados estruturados avançados e mapa semântico para que crawlers de IA entendam com precisão quem você é e o que vende.' },
+  { title: 'Entidade de Marca Reconhecida', desc: 'Alinhamos os sinais da sua empresa em diretórios, site e perfis para consolidar sua marca como entidade confiável.' },
+  { title: 'Liberação Técnica para AI Crawlers', desc: 'Configuramos robots.txt e renderização estática/SSR para que GPTBot, PerplexityBot e Google-Extended leiam todo seu conteúdo sem bloqueios.' },
+  { title: 'Acompanhamento de Recomendações', desc: 'Monitoramos a evolução das menções da sua marca nas buscas generativas e ajustamos o conteúdo mensalmente.' },
+]
+
+const faqs = [
+  {
+    q: 'O que é GEO (Generative Engine Optimization)?',
+    a: 'GEO é a otimização do seu site e da sua presença digital para que inteligências artificiais como ChatGPT, Google Gemini e Perplexity conheçam, confiem e recomendem a sua empresa quando um usuário pede indicações.',
+  },
+  {
+    q: 'Minha empresa é pequena ou regional. Vale a pena investir em GEO agora?',
+    a: 'Sim, especialmente agora. A maioria das empresas locais ainda não otimizou nada para busca por IA. Quem estrutura a marca primeiro domina as recomendações antes da concorrência acordar.',
+  },
+  {
+    q: 'GEO substitui o SEO tradicional no Google?',
+    a: 'Eles trabalham juntos. Uma base sólida de SEO técnico, conteúdo confiável e dados estruturados fortalece tanto o posicionamento clássico no Google quanto as citações no ChatGPT e no Google AI Overviews.',
+  },
 ]
 
 export default function GeoPage() {
   return (
     <ServicePageLayout
-      label="Visibilidade no ChatGPT e IAs"
+      slug="geo"
+      serviceType="Generative Engine Optimization (GEO)"
+      label="Otimização para IAs (GEO)"
       title="QUANDO PERGUNTAM"
       titleMuted="PRO CHATGPT, VOCÊ É A RESPOSTA"
-      description="Cada vez mais gente pergunta pro ChatGPT em vez de pesquisar no Google. Se sua empresa não aparece lá, você está perdendo clientes sem saber disso."
+      description="Cada vez mais clientes perguntam ao ChatGPT e ao Gemini qual empresa contratar. Estruturamos sua presença digital para sua marca ser a recomendação número 1."
       features={features}
+      faqs={faqs}
       iconName="Brain"
       ctaText="Quero aparecer nas IAs"
+      whatsappMessage="Oi, quero um orçamento grátis para minha empresa aparecer no ChatGPT e Gemini (GEO)"
       heroImage="/assets/servicos/geo-hero.png"
+      heroImageAlt="Otimização para inteligências artificiais ChatGPT e Gemini pela Autobotia"
     />
   )
 }

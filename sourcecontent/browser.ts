@@ -7,6 +7,6 @@ const create = browser<typeof Config, import("fumadocs-mdx/runtime/types").Inter
   }
 }>();
 const browserCollections = {
-  docs: create.doc("docs", {"21-best-free-react-components.mdx": () => import("../blog/content/21-best-free-react-components.mdx?collection=docs"), "nextjs-portfolio-templates.mdx": () => import("../blog/content/nextjs-portfolio-templates.mdx?collection=docs"), "react-animation-libraries.mdx": () => import("../blog/content/react-animation-libraries.mdx?collection=docs"), "react-landing-page-templates.mdx": () => import("../blog/content/react-landing-page-templates.mdx?collection=docs"), "react-native-libraries.mdx": () => import("../blog/content/react-native-libraries.mdx?collection=docs"), "react-portfolio-templates.mdx": () => import("../blog/content/react-portfolio-templates.mdx?collection=docs"), }),
+  docs: create.doc("docs", {"chatbot-ia-whatsapp-para-empresas.mdx": () => import("../blog/content/chatbot-ia-whatsapp-para-empresas.mdx?collection=docs"), "como-aparecer-no-chatgpt-e-google-geo.mdx": () => import("../blog/content/como-aparecer-no-chatgpt-e-google-geo.mdx?collection=docs"), "quanto-custa-site-profissional-2026.mdx": () => import("../blog/content/quanto-custa-site-profissional-2026.mdx?collection=docs"), "seo-local-google-maps-mais-clientes.mdx": () => import("../blog/content/seo-local-google-maps-mais-clientes.mdx?collection=docs"), "wordpress-vs-nextjs-velocidade-seo.mdx": () => import("../blog/content/wordpress-vs-nextjs-velocidade-seo.mdx?collection=docs"), }),
 };
 export default browserCollections;

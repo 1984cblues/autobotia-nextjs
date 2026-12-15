@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { docs, meta } from "@/sourcecontent/server";
 import { loader } from "fumadocs-core/source";
 import { toFumadocsSource } from "fumadocs-mdx/runtime/server";
@@ -23,9 +24,19 @@ interface BlogPage {
   data: BlogData;
 }
 
-export const metadata = {
-  title: 'Dicas para seu negócio crescer | Autobotia Blog',
-  description: 'Estratégias simples e práticas para sua empresa aparecer no Google, no ChatGPT e atrair mais clientes todos os dias.',
+export const metadata: Metadata = {
+  title: 'Blog de SEO, IA e Automação para Empresas',
+  description:
+    'Estratégias práticas para sua empresa aparecer no Google, no Google Maps, no ChatGPT e vender 24h com Chatbot com IA no WhatsApp.',
+  alternates: {
+    canonical: 'https://www.autobotia.com.br/blog',
+  },
+  openGraph: {
+    title: 'Blog de SEO, IA e Automação | Autobotia',
+    description:
+      'Guias práticos sobre criação de sites, SEO Local, GEO (visibilidade em IA) e Chatbot com IA para WhatsApp.',
+    url: 'https://www.autobotia.com.br/blog',
+  },
 }
 
 const blogSource = loader({

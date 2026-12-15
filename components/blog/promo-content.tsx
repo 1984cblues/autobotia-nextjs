@@ -21,7 +21,7 @@ export function PromoContent({
               Simule seu Orçamento
             </p>
             <p className="text-xs text-muted-foreground truncate">
-              SEO, GEO e Web Design
+              Sites, SEO, GEO e Chatbot WhatsApp
             </p>
           </div>
           <Link
@@ -46,7 +46,7 @@ export function PromoContent({
             Pronto para Dominar as Buscas?
           </h3>
           <p className="text-sm text-muted-foreground">
-            Use nosso simulador interativo para descobrir o investimento ideal para sua presença digital em SEO e IA.
+            Peça um orçamento grátis para aparecer no Google e no ChatGPT ou automatizar seu atendimento 24h no WhatsApp com IA.
           </p>
           <Link 
             href="/simulador" 

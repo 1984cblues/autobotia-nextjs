@@ -38,9 +38,10 @@ export async function processarSimulador(data: unknown) {
     // 3. Formatter for WhatsApp Redirect
     const objetivoLabel = {
       seo_tradicional: 'SEO Tradicional',
-      seo_local: 'SEO Local',
+      seo_local: 'SEO Local (Google Maps)',
       geo: 'Visibilidade em IAs (GEO)',
-      cricao_site: 'Criação de Site de Alta Performance'
+      cricao_site: 'Criação de Site de Alta Performance',
+      chatbot_whatsapp: 'Chatbot com IA para WhatsApp (Atendimento 24h)',
     }[validData.objetivo]
 
     const textMessage = `Olá equipe Autobotia! Acabei de preencher o simulador no site.\n\n` +

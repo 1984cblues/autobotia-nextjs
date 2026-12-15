@@ -7,6 +7,9 @@ export type CityData = {
   mainSectors: string[];
   lat: number;
   lng: number;
+  region: string;
+  localContext: string;
+  keyDistricts: string[];
 };
 
 export const topCities: CityData[] = [
@@ -19,6 +22,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Tecnologia', 'Serviços Financeiros', 'Saúde e Clínicas', 'Comércio Varejista'],
     lat: -23.5505,
     lng: -46.6333,
+    region: 'Grande São Paulo',
+    localContext:
+      'Na capital paulista, o custo por clique no Google Ads está entre os mais altos do Brasil devido à disputa intensa entre empresas de todos os portes. Conquistar espaço orgânico por bairro, Google Maps e recomendações em IAs permite capturar clientes de alto valor sem depender exclusivamente de leilões caros.',
+    keyDistricts: ['Paulista e Jardins', 'Itaim Bibi e Faria Lima', 'Pinheiros', 'Moema e Tatuapé'],
   },
   {
     slug: 'rio-de-janeiro-rj',
@@ -29,6 +36,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Turismo', 'Serviços Especializados', 'Estética e Saúde', 'Gastronomia'],
     lat: -22.9068,
     lng: -43.1729,
+    region: 'Sudeste',
+    localContext:
+      'O mercado carioca é fortemente segmentado por zonas geográficas, onde o deslocamento define a escolha do consumidor. Estratégias de SEO Local segmentadas por bairros combinadas com resposta rápida no WhatsApp multiplicam contatos de pacientes, turistas e clientes corporativos.',
+    keyDistricts: ['Centro', 'Barra da Tijuca', 'Botafogo', 'Copacabana e Ipanema'],
   },
   {
     slug: 'belo-horizonte-mg',
@@ -39,6 +50,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Startups e Tecnologia', 'Serviços Jurídicos', 'Engenharia', 'Comércio Local'],
     lat: -19.9167,
     lng: -43.9345,
+    region: 'Sudeste',
+    localContext:
+      'Belo Horizonte reúne forte tradição em serviços especializados, engenharia e tecnologia, com consumidores que comparam reputação e avaliações antes de fechar contrato. Um site rápido com prova de autoridade local e presença em buscas por IA destaca marcas sérias frente a concorrentes informais.',
+    keyDistricts: ['Savassi', 'Funcionários', 'Centro', 'Pampulha'],
   },
   {
     slug: 'curitiba-pr',
@@ -49,6 +64,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Software', 'Indústria Criativa', 'Serviços Médicos', 'Arquitetura e Urbanismo'],
     lat: -25.4284,
     lng: -49.2733,
+    region: 'Sul',
+    localContext:
+      'O público curitibano apresenta alto grau de exigência técnica e pesquisa detalhada antes do primeiro contato comercial. Ter uma arquitetura web veloz, conteúdo explicativo objetivo e boa visibilidade no Google Maps é decisivo para transformar buscas qualificadas em reuniões.',
+    keyDistricts: ['Batel', 'Água Verde', 'Centro', 'Ecoville'],
   },
   {
     slug: 'porto-alegre-rs',
@@ -59,6 +78,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Saúde Digital', 'Desenvolvimento de Software', 'Agronegócio', 'Serviços B2B'],
     lat: -30.0346,
     lng: -51.2177,
+    region: 'Sul',
+    localContext:
+      'Porto Alegre concentra serviços médicos de referência, empresas B2B e negócios ligados à cadeia produtiva gaúcha com forte foco em confiança e relacionamento. Posicionar a marca no topo das buscas regionais e no ChatGPT reduz o ciclo de decisão comercial.',
+    keyDistricts: ['Moinhos de Vento', 'Centro Histórico', 'Bela Vista', 'Passo d\'Areia'],
   },
   {
     slug: 'brasilia-df',
@@ -69,6 +92,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Serviços Corporativos', 'Advocacia', 'Consultoria e TI', 'Clínicas Especializadas'],
     lat: -15.7938,
     lng: -47.8827,
+    region: 'Centro-Oeste',
+    localContext:
+      'Com renda média elevada e demandas recorrentes em consultoria, advocacia e saúde, o Distrito Federal exige presença digital à altura do tíquete médio local. Segmentar buscas entre Plano Piloto e regiões administrativas amplia o alcance orgânico com alta taxa de conversão.',
+    keyDistricts: ['Asa Sul', 'Asa Norte', 'Sudoeste', 'Águas Claras'],
   },
   {
     slug: 'salvador-ba',
@@ -79,6 +106,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Turismo e Gastronomia', 'Varejo', 'Construção Civil', 'Medicina'],
     lat: -12.9777,
     lng: -38.5016,
+    region: 'Nordeste',
+    localContext:
+      'Em Salvador, grande parte dos clientes busca soluções diretamente pelo celular e prefere iniciar o atendimento na hora pelo WhatsApp. Empresas com site leve no 4G, ficha otimizada no Google Maps e atendimento automatizado saem na frente de concorrentes que ainda dependem só de redes sociais.',
+    keyDistricts: ['Caminho das Árvores', 'Pituba', 'Barra', 'Itaigara'],
   },
   {
     slug: 'fortaleza-ce',
@@ -89,6 +120,10 @@ export const topCities: CityData[] = [
     mainSectors: ['E-commerce', 'Tecnologia da Informação', 'Energias Renováveis', 'Turismo'],
     lat: -3.7172,
     lng: -38.5434,
+    region: 'Nordeste',
+    localContext:
+      'Fortaleza combina dinamismo empreendedor com expansão acelerada nos setores de serviços, saúde e tecnologia, tornando o ambiente digital cada vez mais competitivo. Estruturar SEO, GEO e automação comercial garante crescimento previsível antes da saturação das buscas locais.',
+    keyDistricts: ['Aldeota', 'Meireles', 'Cocó', 'Centro'],
   },
   {
     slug: 'recife-pe',
@@ -99,6 +134,10 @@ export const topCities: CityData[] = [
     mainSectors: ['Tecnologia e Inovação', 'Medicina Avançada', 'Serviços de Logística', 'Negócios B2B'],
     lat: -8.0476,
     lng: -34.8770,
+    region: 'Nordeste',
+    localContext:
+      'Reconhecido como polo médico e de inovação do Nordeste, o Recife atrai buscas tanto da capital quanto de cidades vizinhas em busca de especialistas confiáveis. Páginas locais rápidas e bem estruturadas capturam essa demanda regional com excelente retorno.',
+    keyDistricts: ['Boa Viagem', 'Ilha do Leite', 'Recife Antigo', 'Casa Forte'],
   },
   {
     slug: 'goiania-go',
@@ -109,7 +148,291 @@ export const topCities: CityData[] = [
     mainSectors: ['Agronegócio e Agrotech', 'Saúde e Estética', 'Serviços Imobiliários', 'Comércio Atacadista'],
     lat: -16.6869,
     lng: -49.2648,
-  }
+    region: 'Centro-Oeste',
+    localContext:
+      'Goiânia vive forte expansão imobiliária, de estética avançada e de negócios ligados ao agro, gerando alta procura por empresas confiáveis no Google Maps. Quem combina site profissional de alta velocidade com chatbot no WhatsApp transforma o volume local de buscas em agenda cheia.',
+    keyDistricts: ['Setor Bueno', 'Setor Marista', 'Jardim Goiás', 'Setor Oeste'],
+  },
+  {
+    slug: 'guarulhos-sp',
+    cityName: 'Guarulhos',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'a segunda cidade mais populosa do estado e principal hub logístico do país',
+    mainSectors: ['Logística e Transporte', 'Indústria', 'Saúde e Clínicas', 'Serviços Automotivos'],
+    lat: -23.4538,
+    lng: -46.5333,
+    region: 'Grande São Paulo',
+    localContext:
+      'Embora esteja colada à capital, Guarulhos possui economia própria gigantesca e demanda local constante por indústrias, logística e serviços de bairro. Muitas empresas ainda perdem clientes por aparecerem apenas com buscas genéricas da capital em vez de dominar o Google Maps da própria cidade.',
+    keyDistricts: ['Centro', 'Vila Augusta', 'Gopoúva', 'Bonsucesso'],
+  },
+  {
+    slug: 'campinas-sp',
+    cityName: 'Campinas',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'um dos maiores polos de tecnologia, pesquisa e serviços do Brasil',
+    mainSectors: ['Tecnologia e P&D', 'Saúde Especializada', 'Educação e Consultoria', 'Indústria'],
+    lat: -22.9099,
+    lng: -47.0626,
+    region: 'Interior de SP',
+    localContext:
+      'Campinas reúne público altamente conectado, universidades de ponta e empresas B2B exigentes que pesquisam no Google e em IAs antes de solicitar orçamento. Conquistar autoridade orgânica na Região Metropolitana de Campinas oferece excelente retorno com concorrência menor que a capital.',
+    keyDistricts: ['Cambuí', 'Centro', 'Taquaral', 'Barão Geraldo'],
+  },
+  {
+    slug: 'sao-bernardo-do-campo-sp',
+    cityName: 'São Bernardo do Campo',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'coração industrial e comercial do Grande ABC Paulista',
+    mainSectors: ['Indústria Automotiva e Metalmecânica', 'Serviços B2B', 'Clínicas Médicas', 'Varejo'],
+    lat: -23.6914,
+    lng: -46.5646,
+    region: 'Grande São Paulo',
+    localContext:
+      'Em São Bernardo do Campo, fornecedores industriais, oficinas especializadas e clínicas disputam atenção de moradores e empresas de todo o ABC. Estruturar páginas locais rápidas e atendimento imediato no WhatsApp evita que leads da região fechem com empresas da capital.',
+    keyDistricts: ['Centro', 'Rudge Ramos', 'Baeta Neves', 'Paulicéia'],
+  },
+  {
+    slug: 'santo-andre-sp',
+    cityName: 'Santo André',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'um dos principais centros de comércio, serviços e saúde do ABC',
+    mainSectors: ['Saúde e Odontologia', 'Serviços Financeiros e Jurídicos', 'Comércio', 'Educação'],
+    lat: -23.6639,
+    lng: -46.5383,
+    region: 'Grande São Paulo',
+    localContext:
+      'Santo André concentra forte densidade de consultórios, escritórios e prestadores de serviços com público de alto poder de compra. A otimização conjunta de site profissional, Google Meu Negócio e GEO garante visibilidade constante nas buscas de quem mora e trabalha no ABC.',
+    keyDistricts: ['Centro', 'Jardim', 'Vila Assunção', 'Campestre'],
+  },
+  {
+    slug: 'osasco-sp',
+    cityName: 'Osasco',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'um dos maiores PIBs do Brasil e polo corporativo da zona oeste metropolitana',
+    mainSectors: ['Serviços Corporativos e Fintechs', 'Logística', 'Varejo', 'Saúde'],
+    lat: -23.5325,
+    lng: -46.7917,
+    region: 'Grande São Paulo',
+    localContext:
+      'Sede de grandes corporações e comércio movimentado, Osasco combina demanda corporativa e consumo local acelerado pelo celular. Empresas locais que aparecem bem no Maps e respondem rápido via chatbot convertem clientes que evitam enfrentar o trânsito até São Paulo.',
+    keyDistricts: ['Centro', 'Vila Yara', 'Bela Vista', 'Presidente Altino'],
+  },
+  {
+    slug: 'barueri-sp',
+    cityName: 'Barueri',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'sede de Alphaville e um dos maiores polos empresariais de alto padrão do país',
+    mainSectors: ['Tecnologia e SaaS', 'Consultoria Corporativa', 'Saúde Premium', 'Engenharia e Arquitetura'],
+    lat: -23.5112,
+    lng: -46.8763,
+    region: 'Grande São Paulo',
+    localContext:
+      'Com o ecossistema empresarial de Alphaville e Tamboré, Barueri tem altíssima concentração de decisores B2B e consumidores de alto padrão. Um site moderno em Next.js com posicionamento no ChatGPT e SEO Local transmite imediatamente a credibilidade exigida por esse mercado.',
+    keyDistricts: ['Alphaville', 'Tamboré', 'Centro', 'Bethaville'],
+  },
+  {
+    slug: 'sorocaba-sp',
+    cityName: 'Sorocaba',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'uma das economias industriais e de serviços que mais crescem no interior paulista',
+    mainSectors: ['Indústria e Manufatura', 'Construção Civil', 'Saúde e Bem-Estar', 'Serviços Técnicos'],
+    lat: -23.5015,
+    lng: -47.4526,
+    region: 'Interior de SP',
+    localContext:
+      'Sorocaba atrai novos moradores, condomínios e indústrias continuamente, criando grande volume de buscas por serviços locais sem a mesma saturação digital da capital. Posicionar sua empresa agora no Google e nas IAs garante liderança regional com baixo custo de aquisição.',
+    keyDistricts: ['Campolim', 'Centro', 'Jardim Vergueiro', 'Éden'],
+  },
+  {
+    slug: 'santos-sp',
+    cityName: 'Santos',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'o maior centro portuário da América Latina e polo de serviços da Baixada Santista',
+    mainSectors: ['Comércio Exterior e Logística', 'Saúde e Clínicas', 'Mercado Imobiliário', 'Turismo'],
+    lat: -23.9608,
+    lng: -46.3336,
+    region: 'Litoral Paulista',
+    localContext:
+      'Santos concentra alta renda média, empresas ligadas ao comércio exterior e forte demanda por clínicas e serviços urbanos concentrados na orla e no centro. Estratégias locais focadas nos canais e bairros da cidade trazem retorno consistente o ano inteiro.',
+    keyDistricts: ['Gonzaga', 'Boqueirão', 'Ponta da Praia', 'Centro'],
+  },
+  {
+    slug: 'ribeirao-preto-sp',
+    cityName: 'Ribeirão Preto',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'a capital regional do agronegócio, medicina e serviços no nordeste paulista',
+    mainSectors: ['Agronegócio', 'Medicina e Odontologia', 'Energia Solar', 'Serviços Jurídicos'],
+    lat: -21.1704,
+    lng: -47.8103,
+    region: 'Interior de SP',
+    localContext:
+      'Ribeirão Preto funciona como polo de compras e atendimento especializado para dezenas de cidades vizinhas. Empresas que combinam páginas regionais de SEO, Google Maps bem trabalhado e atendimento rápido no WhatsApp capturam leads de toda a macrorregião.',
+    keyDistricts: ['Jardim Botânico', 'Alto da Boa Vista', 'Centro', 'Ribeirânia'],
+  },
+  {
+    slug: 'sao-jose-dos-campos-sp',
+    cityName: 'São José dos Campos',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'polo aeroespacial, tecnológico e de serviços avançados do Vale do Paraíba',
+    mainSectors: ['Tecnologia e Engenharia', 'Saúde', 'Serviços Corporativos', 'Mercado Imobiliário'],
+    lat: -23.1791,
+    lng: -45.8872,
+    region: 'Interior de SP',
+    localContext:
+      'Com perfil altamente técnico e renda acima da média estadual, o consumidor de São José dos Campos pesquisa bastante antes de escolher clínicas, escritórios e fornecedores. Sites velozes em Next.js com conteúdo claro e presença em IA convertem com facilidade nesse mercado.',
+    keyDistricts: ['Jardim Aquarius', 'Vila Ema', 'Centro', 'Urbanova'],
+  },
+  {
+    slug: 'jundiai-sp',
+    cityName: 'Jundiaí',
+    state: 'São Paulo',
+    stateAcronym: 'SP',
+    populationInfo: 'eixo estratégico de logística, indústrias e qualidade de vida entre SP e Campinas',
+    mainSectors: ['Logística e Centros de Distribuição', 'Indústria', 'Arquitetura e Reformas', 'Saúde'],
+    lat: -23.1857,
+    lng: -46.8978,
+    region: 'Interior de SP',
+    localContext:
+      'Localizada entre duas grandes metrópoles, Jundiaí recebe novos empreendimentos residenciais e empresariais todos os anos. Muitas empresas locais ainda possuem sites desatualizados, abrindo espaço rápido para quem investe em SEO Local e atendimento ágil.',
+    keyDistricts: ['Anhangabaú', 'Centro', 'Eloy Chaves', 'Vila Arens'],
+  },
+  {
+    slug: 'florianopolis-sc',
+    cityName: 'Florianópolis',
+    state: 'Santa Catarina',
+    stateAcronym: 'SC',
+    populationInfo: 'a Ilha do Silício brasileira e referência em tecnologia, turismo e bem-estar',
+    mainSectors: ['Tecnologia e Startups', 'Turismo e Hotelaria', 'Mercado Imobiliário', 'Saúde e Estética'],
+    lat: -27.5954,
+    lng: -48.5480,
+    region: 'Sul',
+    localContext:
+      'Em Florianópolis, o consumidor e o mercado B2B estão acostumados a experiências digitais modernas, além de pesquisas sazonais ligadas a imóveis e turismo. Combinar design de alta performance, GEO para buscas em IA e SEO por região gera contatos qualificados o ano todo.',
+    keyDistricts: ['Centro', 'Itacorubi', 'Trindade', 'Jurerê'],
+  },
+  {
+    slug: 'joinville-sc',
+    cityName: 'Joinville',
+    state: 'Santa Catarina',
+    stateAcronym: 'SC',
+    populationInfo: 'a maior cidade de Santa Catarina e potência industrial do Sul do país',
+    mainSectors: ['Indústria Metalmecânica e Plástica', 'Tecnologia', 'Serviços B2B', 'Saúde'],
+    lat: -26.3045,
+    lng: -48.8487,
+    region: 'Sul',
+    localContext:
+      'Joinville une forte vocação fabril a um setor de serviços em franca expansão, onde compradores técnicos pesquisam fornecedores confiáveis diretamente no Google. Estruturar o site para buscas comerciais e responder em segundos no WhatsApp acelera o fechamento de orçamentos.',
+    keyDistricts: ['Centro', 'América', 'Atiradores', 'Bucarein'],
+  },
+  {
+    slug: 'londrina-pr',
+    cityName: 'Londrina',
+    state: 'Paraná',
+    stateAcronym: 'PR',
+    populationInfo: 'o principal polo de serviços, saúde e agronegócio do norte do Paraná',
+    mainSectors: ['Agronegócio', 'Medicina e Odontologia', 'Tecnologia da Informação', 'Educação'],
+    lat: -23.3045,
+    lng: -51.1696,
+    region: 'Sul',
+    localContext:
+      'Londrina concentra grande número de clínicas, escritórios e empresas de software que atendem todo o norte paranaense. Investir em SEO Local e páginas otimizadas para perguntas diretas coloca sua marca na frente de concorrentes que dependem apenas de indicação boca a boca.',
+    keyDistricts: ['Gleba Palhano', 'Centro', 'Higienópolis', 'Shangri-Lá'],
+  },
+  {
+    slug: 'maringa-pr',
+    cityName: 'Maringá',
+    state: 'Paraná',
+    stateAcronym: 'PR',
+    populationInfo: 'referência nacional em qualidade de vida, cooperativismo e empreendedorismo',
+    mainSectors: ['Cooperativismo e Agro', 'Construção Civil', 'Saúde e Estética', 'Software'],
+    lat: -23.4205,
+    lng: -51.9331,
+    region: 'Sul',
+    localContext:
+      'Maringá possui comércio dinâmico e forte cultura empreendedora, com consumidores que pesquisam avaliações no Google Maps antes de visitar qualquer empresa. Um ecossistema digital bem ajustado transforma a procura orgânica local em fluxo previsível de novos clientes.',
+    keyDistricts: ['Zona 01', 'Zona 03', 'Zona 07', 'Novo Centro'],
+  },
+  {
+    slug: 'caxias-do-sul-rs',
+    cityName: 'Caxias do Sul',
+    state: 'Rio Grande do Sul',
+    stateAcronym: 'RS',
+    populationInfo: 'o maior polo industrial e de serviços da Serra Gaúcha',
+    mainSectors: ['Indústria Automotiva e Metalúrgica', 'Engenharia', 'Saúde', 'Comércio e Turismo'],
+    lat: -29.1678,
+    lng: -51.1794,
+    region: 'Sul',
+    localContext:
+      'Em Caxias do Sul, indústrias, prestadores técnicos e clínicas atendem clientes exigentes de toda a Serra Gaúcha. Ter um site profissional veloz, ficha sólida no Google e presença em respostas de IA diferencia marcas estruturadas de concorrentes sem presença digital.',
+    keyDistricts: ['Centro', 'São Pelegrino', 'Exposição', 'Lourdes'],
+  },
+  {
+    slug: 'uberlandia-mg',
+    cityName: 'Uberlândia',
+    state: 'Minas Gerais',
+    stateAcronym: 'MG',
+    populationInfo: 'o maior hub logístico, atacadista e de serviços do Triângulo Mineiro',
+    mainSectors: ['Logística e Atacado', 'Agronegócio', 'Tecnologia e Telecom', 'Saúde'],
+    lat: -18.9186,
+    lng: -48.2772,
+    region: 'Sudeste',
+    localContext:
+      'Uberlândia centraliza negócios que atendem Minas Gerais, Goiás e interior paulista, com forte procura por parceiros B2B e serviços especializados na internet. A baixa maturidade técnica de muitos sites locais oferece oportunidade clara para conquistar o topo do Google rapidamente.',
+    keyDistricts: ['Centro', 'Santa Mônica', 'Umuarama', 'Altamira'],
+  },
+  {
+    slug: 'niteroi-rj',
+    cityName: 'Niterói',
+    state: 'Rio de Janeiro',
+    stateAcronym: 'RJ',
+    populationInfo: 'uma das cidades de maior IDH e renda média do estado do Rio de Janeiro',
+    mainSectors: ['Clínicas e Saúde', 'Advocacia e Consultoria', 'Educação', 'Serviços Náuticos e Offshore'],
+    lat: -22.8832,
+    lng: -43.1034,
+    region: 'Sudeste',
+    localContext:
+      'Moradores de Niterói buscam resolver serviços médicos, jurídicos e residenciais na própria cidade antes de cruzar a ponte para o Rio. Dominar o Google Maps e as recomendações locais em bairros como Icaraí garante leads qualificados com ótimo tíquete médio.',
+    keyDistricts: ['Icaraí', 'Centro', 'Santa Rosa', 'Itaipu'],
+  },
+  {
+    slug: 'vitoria-es',
+    cityName: 'Vitória',
+    state: 'Espírito Santo',
+    stateAcronym: 'ES',
+    populationInfo: 'capital capixaba estratégica em comércio exterior, energia e serviços premium',
+    mainSectors: ['Comércio Exterior e Portuário', 'Saúde e Estética', 'Serviços Corporativos', 'Engenharia'],
+    lat: -20.3155,
+    lng: -40.3128,
+    region: 'Sudeste',
+    localContext:
+      'Vitória reúne forte setor de serviços, empresas ligadas ao complexo portuário e público urbano muito ativo em buscas locais pelo celular. Estruturar site rápido, SEO Local e atendimento automático no WhatsApp coloca sua empresa à frente na Grande Vitória.',
+    keyDistricts: ['Praia do Canto', 'Enseada do Suá', 'Jardim da Penha', 'Centro'],
+  },
+  {
+    slug: 'manaus-am',
+    cityName: 'Manaus',
+    state: 'Amazonas',
+    stateAcronym: 'AM',
+    populationInfo: 'a maior metrópole da Região Norte e sede do Polo Industrial de Manaus',
+    mainSectors: ['Indústria e Tecnologia', 'Logística Fluvial e Aérea', 'Saúde e Clínicas', 'Comércio'],
+    lat: -3.1190,
+    lng: -60.0217,
+    region: 'Norte',
+    localContext:
+      'Manaus apresenta altíssimo volume de pesquisas locais por serviços e fornecedores industriais, mas poucos negócios locais investem em sites rápidos e otimizados para o Google Maps e IAs. Quem profissionaliza sua presença agora conquista uma vantagem competitiva expressiva em toda a capital.',
+    keyDistricts: ['Adrianópolis', 'Vieiralves', 'Centro', 'Ponta Negra'],
+  },
 ];
 
 export function getCityBySlug(slug: string): CityData | undefined {

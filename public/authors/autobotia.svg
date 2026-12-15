@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Autobotia">
+  <rect width="64" height="64" fill="#0a0a0a" />
+  <path
+    fill="#ffffff"
+    fill-rule="evenodd"
+    d="M30.2 16h3.6L46 47h-5.2l-3.5-8H26.7l-3.5 8H18L30.2 16Zm1.8 7-3.6 11.5h7.2L32 23Z"
+  />
+</svg>

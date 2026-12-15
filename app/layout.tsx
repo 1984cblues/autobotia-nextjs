@@ -9,6 +9,7 @@ import { FloatingCursor } from '@/components/ui/FloatingCursor'
 import { NoiseBackground } from '@/components/ui/NoiseBackground'
 
 import { ThemeProvider } from '@/components/blog/theme-provider'
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -20,23 +21,27 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.autobotia.com.br'),
   title: {
-    default: 'Autobotia | Dominância em SEO, GEO e AEO',
+    default: 'Autobotia | Sites Profissionais, SEO, IA (GEO) e Chatbot WhatsApp',
     template: '%s | Autobotia',
   },
   description:
-    'Especialistas em visibilidade digital: SEO, SEO Local, Otimização para IAs (GEO) e AEO. Colocamos sua marca como a resposta principal no Google, ChatGPT e Gemini.',
+    'Criamos sites profissionais, posicionamos sua empresa no Google, Google Maps e ChatGPT (SEO/GEO) e automatizamos seu atendimento 24h com Chatbot com IA no WhatsApp.',
   keywords: [
+    'criação de sites',
+    'site profissional',
     'SEO',
     'SEO Local',
+    'Google Meu Negócio',
     'GEO',
     'AEO',
     'visibilidade em IA',
-    'ChatGPT',
-    'Google Meu Negócio',
-    'site profissional',
-    'otimização para IA',
+    'aparecer no ChatGPT',
+    'chatbot para WhatsApp',
+    'chatbot com IA para WhatsApp',
+    'automação de WhatsApp para empresas',
+    'atendimento automático WhatsApp',
   ],
-  authors: [{ name: 'Autobotia' }],
+  authors: [{ name: 'Autobotia', url: 'https://www.autobotia.com.br' }],
   creator: 'Autobotia',
   publisher: 'Autobotia',
   openGraph: {
@@ -44,22 +49,23 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     url: 'https://www.autobotia.com.br',
     siteName: 'Autobotia',
-    title: 'Autobotia | Dominância em Pesquisa e IA',
+    title: 'Autobotia | Sites Profissionais, SEO, IA e Chatbot para WhatsApp',
     description:
-      'Da primeira página do Google às recomendações do ChatGPT e Gemini. Especialistas em SEO, GEO e AEO.',
+      'Da primeira página do Google às recomendações do ChatGPT e atendimento 24h com IA no WhatsApp.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Autobotia — Especialistas em SEO, GEO e AEO',
+        alt: 'Autobotia — Sites Profissionais, SEO, GEO e Chatbot com IA para WhatsApp',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Autobotia | Dominância em Pesquisa e IA',
-    description: 'Especialistas em SEO Clássico, SEO Local e Otimização Gerativa (GEO).',
+    title: 'Autobotia | Sites Profissionais, SEO, IA e Chatbot WhatsApp',
+    description:
+      'Especialistas em Criação de Sites, SEO Local, Otimização para IAs (GEO) e Chatbot com IA para WhatsApp.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -73,15 +79,74 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: 'https://www.autobotia.com.br',
-  },
   verification: {
     google: [
       'googlee129306cdf2e55db',
       '_fkpdRz9_vu85M-AXrjn-uqEnt0UshQ0tZYgD5Q_lhs',
     ],
   },
+}
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': 'https://www.autobotia.com.br/#organization',
+      name: 'Autobotia',
+      alternateName: 'Autobot IA',
+      url: 'https://www.autobotia.com.br',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.autobotia.com.br/og-image.png',
+        width: 1200,
+        height: 630,
+      },
+      image: 'https://www.autobotia.com.br/og-image.png',
+      description:
+        'Agência digital especializada em criação de sites de alta performance, SEO, SEO Local (Google Maps), Otimização para IAs (GEO/AEO) e Chatbot com IA para WhatsApp.',
+      telephone: '+55-11-92290-8507',
+      email: 'contato@autobotia.com.br',
+      areaServed: {
+        '@type': 'Country',
+        name: 'Brasil',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'São Paulo',
+        addressRegion: 'SP',
+        addressCountry: 'BR',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+55-11-92290-8507',
+        contactType: 'sales',
+        availableLanguage: ['Portuguese'],
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Serviços Digitais Autobotia',
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Chatbot com IA para WhatsApp', url: 'https://www.autobotia.com.br/servicos/chatbot-whatsapp' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Criação de Sites Profissionais', url: 'https://www.autobotia.com.br/servicos/web-design' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SEO Local e Google Maps', url: 'https://www.autobotia.com.br/servicos/seo-local' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SEO e Conteúdo Orgânico', url: 'https://www.autobotia.com.br/servicos/seo' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Otimização para IAs (GEO)', url: 'https://www.autobotia.com.br/servicos/geo' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Answer Engine Optimization (AEO)', url: 'https://www.autobotia.com.br/servicos/aeo' } },
+        ],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.autobotia.com.br/#website',
+      url: 'https://www.autobotia.com.br',
+      name: 'Autobotia',
+      inLanguage: 'pt-BR',
+      publisher: {
+        '@id': 'https://www.autobotia.com.br/#organization',
+      },
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -92,9 +157,11 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${inter.variable} ${GeistSans.variable} ${GeistMono.variable} antialiased`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <meta name="theme-color" content="#1E40AF" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
       </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} forcedTheme="light">
@@ -107,7 +174,7 @@ export default function RootLayout({
 
           {/* WhatsApp floating button */}
           <a
-            href="https://wa.me/5511922908507"
+            href="https://wa.me/5511922908507?text=Oi%2C%20vim%20pelo%20site%20da%20Autobotia%20e%20quero%20um%20or%C3%A7amento%20gr%C3%A1tis"
             target="_blank"
             rel="noreferrer noopener"
             aria-label="Falar no WhatsApp"
@@ -123,6 +190,7 @@ export default function RootLayout({
           <main id="main-content">{children}</main>
           <Footer />
         </ThemeProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   )

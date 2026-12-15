@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { docs, meta } from "@/sourcecontent/server";
 import { DocsBody } from "fumadocs-ui/page";
 import { loader } from "fumadocs-core/source";
@@ -47,6 +48,62 @@ const formatDate = (date: Date): string => {
   });
 };
 
+export async function generateStaticParams() {
+  const pages = blogSource.getPages() as Array<{ slugs?: string[]; url: string }>;
+  return pages
+    .map((p) => {
+      const slug = p.slugs?.[0] ?? p.url.replace(/^\/blog\//, "");
+      return slug ? { slug } : null;
+    })
+    .filter((item): item is { slug: string } => item !== null);
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const page = (blogSource.getPage([slug]) as unknown) as { data: BlogPostData } | null;
+
+  if (!page) {
+    return {
+      title: "Artigo não encontrado",
+    };
+  }
+
+  const canonicalUrl = `https://www.autobotia.com.br/blog/${slug}`;
+  const ogImage = page.data.thumbnail || "/og-image.png";
+
+  return {
+    title: page.data.title,
+    description:
+      page.data.description ||
+      "Artigo da Autobotia sobre SEO, criação de sites, IA (GEO) e Chatbot para WhatsApp.",
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: "article",
+      url: canonicalUrl,
+      title: page.data.title,
+      description: page.data.description,
+      publishedTime: page.data.date,
+      tags: page.data.tags,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: page.data.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.data.title,
+      description: page.data.description,
+      images: [ogImage],
+    },
+  };
+}
+
 export default async function BlogPost({ params }: PageProps) {
   const { slug } = await params;
 
@@ -63,9 +120,56 @@ export default async function BlogPost({ params }: PageProps) {
   const MDX = page.data.body;
   const date = new Date(page.data.date);
   const formattedDate = formatDate(date);
+  const canonicalUrl = `https://www.autobotia.com.br/blog/${slug}`;
+  const authorObj =
+    page.data.author && isValidAuthor(page.data.author)
+      ? getAuthor(page.data.author)
+      : null;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: page.data.title,
+        description: page.data.description,
+        datePublished: page.data.date,
+        dateModified: page.data.date,
+        inLanguage: "pt-BR",
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+        },
+        image: page.data.thumbnail
+          ? `https://www.autobotia.com.br${page.data.thumbnail}`
+          : "https://www.autobotia.com.br/og-image.png",
+        author: {
+          "@type": "Organization",
+          "@id": "https://www.autobotia.com.br/#organization",
+          name: authorObj?.name || "Autobotia",
+        },
+        publisher: {
+          "@id": "https://www.autobotia.com.br/#organization",
+        },
+        keywords: page.data.tags?.join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: "https://www.autobotia.com.br" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.autobotia.com.br/blog" },
+          { "@type": "ListItem", position: 3, name: page.data.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-background relative pt-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HashScrollHandler />
       <div className="absolute top-0 left-0 z-0 w-full h-[200px] [mask-image:linear-gradient(to_top,transparent_25%,black_95%)]">
         <FlickeringGrid
@@ -99,9 +203,14 @@ export default async function BlogPost({ params }: PageProps) {
                 ))}
               </div>
             )}
-            <time className="font-medium text-muted-foreground">
+            <time dateTime={page.data.date} className="font-medium text-muted-foreground">
               {formattedDate}
             </time>
+            {page.data.readTime && (
+              <span className="font-medium text-muted-foreground">
+                · {page.data.readTime}
+              </span>
+            )}
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter text-balance text-foreground">
@@ -117,20 +226,20 @@ export default async function BlogPost({ params }: PageProps) {
       </div>
       <div className="flex divide-x divide-border relative max-w-7xl mx-auto px-4 md:px-0 z-10">
         <div className="absolute max-w-7xl mx-auto left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] lg:w-full h-full border-x border-border p-0 pointer-events-none" />
-        <main className="w-full p-0 overflow-hidden">
+        <article className="w-full p-0 overflow-hidden">
           {page.data.thumbnail && (
-            <div className="relative w-full h-[500px] overflow-hidden object-cover border-b border-border">
+            <div className="relative w-full h-[380px] md:h-[460px] overflow-hidden object-cover border-b border-border bg-white">
               <Image
                 src={page.data.thumbnail}
                 alt={page.data.title}
                 fill
-                className="object-cover"
+                className="object-contain p-4"
                 priority
               />
             </div>
           )}
           <div className="p-6 lg:p-10">
-            <div className="prose dark:prose-invert max-w-none prose-headings:scroll-mt-20 prose-headings:font-semibold prose-a:no-underline prose-headings:tracking-tight prose-headings:text-balance prose-p:tracking-tight prose-p:text-balance prose-lg text-foreground">
+            <div className="prose dark:prose-invert max-w-none prose-headings:scroll-mt-20 prose-headings:font-semibold prose-a:underline prose-headings:tracking-tight prose-headings:text-balance prose-p:tracking-tight prose-lg text-foreground">
               <DocsBody>
                 <MDX />
               </DocsBody>
@@ -142,13 +251,11 @@ export default async function BlogPost({ params }: PageProps) {
               currentTags={page.data.tags}
             />
           </div>
-        </main>
+        </article>
 
         <aside className="hidden lg:block w-[350px] flex-shrink-0 p-6 lg:p-10 bg-muted/20">
           <div className="sticky top-24 space-y-8">
-            {page.data.author && isValidAuthor(page.data.author) && (
-              <AuthorCard author={getAuthor(page.data.author)} />
-            )}
+            {authorObj && <AuthorCard author={authorObj} />}
             <div className="border border-border rounded-lg p-6 bg-card box-shadow-sm">
               <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-4">Sumário</p>
               <TableOfContents />

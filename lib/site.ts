@@ -1,8 +1,8 @@
 export const siteConfig = {
-  name: "Magic UI Blog",
-  url: "https://blog-magicui.vercel.app",
+  name: "Autobotia",
+  url: "https://www.autobotia.com.br",
   description:
-    "Modern React and web development tutorials, insights, and best practices.",
+    "Estratégias práticas de Criação de Sites, SEO, SEO Local (Google Maps), Otimização para IAs (GEO/AEO) e Chatbot com IA para WhatsApp.",
 };
 
 export type SiteConfig = typeof siteConfig;

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import styles from './page.module.css'
 import { HomeClient } from './HomeClient'
 
 export const metadata: Metadata = {
-  title: 'Autobotia | Sites Profissionais & Visibilidade em IA',
+  title: {
+    absolute: 'Autobotia | Sites Profissionais, SEO, IA e Chatbot WhatsApp',
+  },
   description:
-    'Seu negócio precisa ser encontrado. No Google, no ChatGPT, no Gemini. Criamos sites profissionais e estratégias de IA para que sua marca apareça onde seus clientes pesquisam.',
+    'Seu negócio precisa ser encontrado e atender rápido. Criamos sites profissionais, posicionamos sua marca no Google e no ChatGPT e automatizamos seu WhatsApp 24h com IA.',
   alternates: {
     canonical: 'https://www.autobotia.com.br',
   },
